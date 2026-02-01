@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Marhey:wght@300..700&display=swap');
+
+:root {
+    --light-blue: #1283b9;
+    --dark-blue: #06435f;
+}
+
+.header-bg {
+    height: 400px;
+    background: url('../forras/img/balaton_bg.jpg') no-repeat center center;
+    background-size: cover;
+}
+
+.main-title, .modal-title, .footer-text {
+    font-family: "Marhey", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 5px 5px 10px black;
+}
+
+.main-title { font-size: clamp(1.5rem, 8vw, 3rem); }
+
+.bg-dark-blue { background-color: var(--dark-blue); }
+
+.navbar-nav .nav-link:focus, .navbar-nav .nav-link:active, .navbar-nav .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.8) !important;
+    color: var(--dark-blue) !important;
+    border-radius: 4px;
+}
+
+.sub-title {
+    font-family: "Marhey", sans-serif;
+    text-decoration: underline;
+    font-variant: small-caps;
+    color: var(--light-blue);
+}
+
+.shadow-blue { box-shadow: 1px 1px 3px var(--dark-blue) !important; }
+
+.water-table {
+    width: 80%; border-collapse: collapse; margin-bottom: 2rem;
+    box-shadow: 1px 1px 10px var(--dark-blue);
+}
+.water-table th, .water-table td { padding: 10px; border: 1px solid #dee2e6; }
+.water-table thead tr:first-child { background-color: var(--dark-blue); color: white; font-family: "Marhey"; }
+.water-table tbody td { background-color: rgba(18, 131, 185, 0.1); }
+.water-table tbody tr:hover td { background-color: rgba(18, 131, 185, 0.7); }
+
+/* --- A PONTOS MOZAIK GRID ELRENDEZÉS --- */
+
+.image-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 200px;
+    gap: 15px;
+}
+
+.image-gallery-grid img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: grayscale(60%); border-radius: 5px;
+    transition: all 1s; cursor: pointer;
+}
+
+.image-gallery-grid img:hover { filter: grayscale(0%); transform: scale(1.04); }
+
+/* A minta szerinti feszítések (12 kép esetén) */
+#gallery img:nth-child(1) { grid-row: span 2; } 
+#gallery img:nth-child(3) { grid-column: span 2; }
+#gallery img:nth-child(4) { grid-column: span 3; grid-row: span 2; }
+#gallery img:nth-child(8) { grid-column: span 2; }
+
+@media (max-width: 991px) {
+    .image-gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    #gallery img:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+}
+
+.footer { position: relative; width: 100%; overflow: hidden; }
+.wave-svg { width: 100%; height: auto; min-height: 120px; object-fit: cover; display: block; }
+.footer-text {
+    font-size: clamp(0.8rem, 4vw, 1.5rem);
+    color: white; position: absolute; top: 60%; left: 50%;
+    transform: translate(-50%, -50%); width: 90%; z-index: 10;
+}
+
+.btn-close-white { filter: invert(1) grayscale(100%) brightness(200%); }
